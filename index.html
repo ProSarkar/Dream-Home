@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dream Home  | Premium Real Realstate  Portal</title>
+  <!-- Font Awesome 6 + Google Fonts (Inter) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ========== TOP OFFER BAR CAROUSEL (Real state) ========== */
+    .top-offer-bar {
+      background: linear-gradient(95deg, #0f2b3d, #1e4a6b);
+      color: white;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 102;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .offer-carousel {
+      display: inline-flex;
+      gap: 40px;
+      animation: scrollOffers 20s linear infinite;
+    }
+    .offer-carousel span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes scrollOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .offer-close {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      z-index: 103;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: #1e4a6b;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      background: #0f2b3d;
+      transform: translateY(-2px);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .btn-whatsapp:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Header with premium glassmorphism */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-icon {
+      background: #1e4a6b;
+      padding: 8px 10px;
+      border-radius: 14px;
+      color: white;
+      font-size: 1.4rem;
+    }
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    .logo-text span { color: #1e4a6b; }
+    
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-btn:hover { background: #eef2ff; }
+    .nav-active { background: #1e4a6b; color: white; }
+
+    /* Mobile Menu */
+    .hamburger {
+      display: none;
+      width: 34px;
+      height: 26px;
+      position: relative;
+      cursor: pointer;
+      z-index: 120;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hamburger span {
+      width: 100%;
+      height: 3.5px;
+      background: #1e4a6b;
+      border-radius: 20px;
+      transition: all 0.35s ease;
+    }
+    .hamburger span:nth-child(2) { width: 75%; margin-left: auto; }
+    .hamburger.active span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+    
+    .mobile-dropdown {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 78%;
+      max-width: 340px;
+      height: 100vh;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      z-index: 105;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.4, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+    }
+    .mobile-dropdown.open { transform: translateX(0); }
+    .mobile-dropdown button {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #e2e8f0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      padding: 16px 20px;
+      width: 85%;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .close-mobile-menu {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 2rem;
+      background: rgba(0,0,0,0.05);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ================= HERO ( Realstate ) ================= */
+   .hero {
+  position: relative;
+  height: 85vh;
+  min-height: 600px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0;
+  transform: scale(1);
+
+  animation: heroSlider 18s infinite;
+  animation-fill-mode: both;
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* First image instantly visible */
+.hero-slide:nth-of-type(1) {
+  opacity: 1;
+  animation-delay: 0s;
+  z-index: 1;
+}
+
+.hero-slide:nth-of-type(2) {
+  animation-delay: 6s;
+}
+
+.hero-slide:nth-of-type(3) {
+  animation-delay: 12s;
+}
+
+@keyframes heroSlider {
+
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  28% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  33% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,0,0,0.72),
+      rgba(0,0,0,0.42)
+    );
+
+  z-index: 2;
+}
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 720px;
+      padding: 48px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.01);
+      backdrop-filter: blur(1px);
+      color: white;
+      margin-left: 60px;
+      animation: fadeUp 0.9s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-content h1 { font-size: 3.8rem; font-weight: 800; margin-bottom: 22px; }
+    .hero-content p { font-size: 1.2rem; margin-bottom: 34px; }
+    .hero-btns { display: flex; gap: 18px; flex-wrap: wrap; }
+    
+    /* MOBILE HERO FIX */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 760px;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 0;
+      }
+      .hero-content {
+        margin: 0 20px;
+        padding: 30px;
+        text-align: center;
+        width: 100%;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+    }
+
+    /* Search Property Section */
+    .search-section {
+      background: white;
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+      padding: 32px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+    .search-field { display: flex; flex-direction: column; gap: 8px; }
+    .search-field label { font-weight: 600; font-size: 0.8rem; color: #475569; }
+    .search-field input, .search-field select {
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: #f8fafc;
+    }
+    .search-btn {
+      background: #1e4a6b;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .search-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Section Title Styles */
+    .section-title {
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .section-title h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .section-title p {
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    /* Property Cards Grid */
+    .properties-section { padding: 70px 0; }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .property-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px -8px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .property-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15); }
+    .property-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .property-card:hover img {
+      transform: scale(1.06);
+    }
+    .property-info { padding: 20px; }
+    .price-tag { font-weight: 800; color: #1e4a6b; font-size: 1.5rem; }
+    .property-badge {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+    .feature-list { display: flex; gap: 12px; margin: 16px 0; color: #475569; font-size: 0.85rem; }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+    .why-card {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 28px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      padding: 24px;
+      border-radius: 28px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    .stars { color: #fbbf24; margin: 12px 0; }
+
+    /* Company Realstate  / Partner Banner - improved smoothness */
+    .company-flow-section {
+      background: #f1f5f9;
+      padding: 30px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .company-flow-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      gap: 40px;
+      animation: companyFlow 28s linear infinite;
+    }
+    .company-text {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e4a6b;
+      background: white;
+      padding: 8px 24px;
+      border-radius: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    @keyframes companyFlow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: white;
+      margin-bottom: 16px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.active .faq-answer { padding: 0 20px 20px 20px; max-height: 200px; }
+
+    /* Contact + Map */
+    .contact-map-section { padding: 70px 0; background: white; }
+    .contact-map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+    }
+    .contact-info-card {
+      background: #f8fafc;
+      padding: 36px;
+      border-radius: 30px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-item i {
+      width: 42px;
+      height: 42px;
+      background: #1e4a6b;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-card { border-radius: 30px; overflow: hidden; min-height: 380px; }
+    .map-card iframe { width: 100%; height: 100%; border: 0; }
+    @media (max-width: 900px) {
+      .contact-map-grid { grid-template-columns: 1fr; }
+      .map-card { min-height: 300px; }
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, #0f2b3d, #1e4a6b);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .newsletter-form { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+    .newsletter-form input { padding: 14px 24px; border-radius: 60px; border: none; width: 280px; }
+
+    /* Sticky Mobile CTA with smooth transition */
+    .mobile-sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  z-index: 300;
+  box-shadow: 0 -5px 24px rgba(0,0,0,0.08);
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.mobile-sticky-cta.hide-bottom-nav {
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+.mobile-sticky-cta button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #1e4a6b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mobile-sticky-cta button i {
+  font-size: 1.15rem;
+}
+
+.mobile-sticky-cta button:active {
+  transform: scale(0.95);
+}
+
+.mobile-sticky-cta button:hover {
+  background: rgba(30,74,107,0.08);
+}
+
+.mobile-sticky-cta button:nth-child(2) {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  margin: 0 6px;
+  box-shadow: 0 6px 16px rgba(37,211,102,0.25);
+}
+
+.mobile-sticky-cta button:nth-child(2):hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    display: flex;
+  }
+
+  body {
+    padding-bottom: 88px;
+  }
+}
+
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .floating-whatsapp:hover { transform: scale(1.08); }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 24px; border-radius: 60px; z-index: 1000; opacity: 0; transition: 0.25s; }
+    .toast.show { opacity: 1; }
+    .footer { background: #0f172a; color: #cbd5e1; padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+    .live-activity {
+  position: fixed;
+  bottom: 100px;
+  left: 20px;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  padding: 12px 18px;
+  border-radius: 40px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  font-size: 0.82rem;
+  z-index: 150;
+  border-left: 4px solid #25D366;
+
+  opacity: 0;
+  transform: translateX(-120%);
+  transition: all 0.6s ease;
+}
+  
+  
+  /* =========================
+   PREMIUM PROPERTY EFFECTS
+========================= */
+
+.property-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.property-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.28),
+      transparent 40%
+    );
+
+  opacity: 0;
+  transition: 0.4s ease;
+
+  z-index: 1;
+}
+
+.property-card:hover::before {
+  opacity: 1;
+}
+
+.property-card img {
+  transition:
+    transform 0.6s ease,
+    filter 0.4s ease;
+}
+
+.property-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+}
+
+/* =========================
+   PREMIUM PROPERTY BADGE
+========================= */
+
+.property-badge {
+  background:
+    linear-gradient(
+      135deg,
+      #1e4a6b,
+      #2563eb
+    );
+
+  color: white;
+
+  padding: 6px 14px;
+
+  border-radius: 50px;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+
+  box-shadow:
+    0 6px 14px rgba(37,99,235,0.18);
+}
+
+/* =========================
+   HERO GLASSMORPHISM
+========================= */
+
+.hero-content {
+  border:
+    1px solid rgba(255,255,255,0.18);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.18);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* =========================
+   SEARCH BOX PREMIUM
+========================= */
+
+.search-section {
+  border:
+    1px solid rgba(255,255,255,0.5);
+
+  backdrop-filter: blur(10px);
+
+  transition: 0.3s ease;
+}
+
+.search-section:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 24px 50px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   BUTTON IMPROVEMENTS
+========================= */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.35),
+      transparent
+    );
+
+  transition: 0.6s ease;
+}
+
+.btn:hover::after {
+  left: 120%;
+}
+
+/* =========================
+   LIVE ACTIVITY PREMIUM
+========================= */
+
+.live-activity {
+  border:
+    1px solid rgba(255,255,255,0.4);
+
+  animation: floatActivity 4s ease-in-out infinite;
+}
+
+@keyframes floatActivity {
+
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================
+   FOOTER IMPROVEMENT
+========================= */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(37,99,235,0.08),
+      transparent 40%
+    );
+}
+
+/* =========================
+   MOBILE IMPROVEMENTS
+========================= */
+
+@media (max-width: 768px) {
+
+  .hero-content {
+    padding: 28px 22px;
+    border-radius: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .search-section {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .property-card {
+    border-radius: 22px;
+  }
+
+  .company-text {
+    font-size: 0.95rem;
+    padding: 10px 18px;
+  }
+
+  .section-title h2 {
+    font-size: 1.9rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="topOfferBar" class="top-offer-bar">
+    <div class="offer-carousel">
+      <span>🏡 Limited Period: 0% Brokerage on Premium Properties</span>
+      <span>💰 Get ₹25,000 Amazon Voucher on Booking</span>
+      <span>🔑 Free Legal Verification on First Visit</span>
+      <span>🏡 Limited Period: 0% Brokerage on Premium Properties</span>
+    </div>
+    <button class="offer-close" onclick="closeOfferBar()">✕</button>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-flex">
+      <div class="logo" onclick="scrollToTop()">
+        <div class="logo-icon"><i class="fas fa-building"></i></div>
+        <div class="logo-text">Real <span>State</span></div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn nav-active" onclick="scrollToHome()">Home</button>
+        <button class="nav-btn" onclick="scrollToSearch()">Search</button>
+        <button class="nav-btn" onclick="scrollToProperties()">Properties</button>
+        <button class="nav-btn" onclick="scrollToContact()">Contact</button>
+      </div>
+      <div class="hamburger" id="hamburgerIcon" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+  <div id="mobileFullMenu" class="mobile-dropdown">
+    <button class="close-mobile-menu" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+    <button onclick="scrollToHome(); toggleMobileMenu()"><i class="fas fa-home"></i> Home</button>
+    <button onclick="scrollToSearch(); toggleMobileMenu()"><i class="fas fa-search"></i> Search Property</button>
+    <button onclick="scrollToProperties(); toggleMobileMenu()"><i class="fas fa-building"></i> Listings</button>
+    <button onclick="scrollToContact(); toggleMobileMenu()"><i class="fas fa-phone-alt"></i> Contact</button>
+  </div>
+
+  <main>
+    <!-- Hero Section Realstate  -->
+    <section class="hero">
+      
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format" class="hero-slide" alt="Modern Apartment">
+      
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1600&auto=format" class="hero-slide" alt="Luxury Villa">
+      
+      
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format" class="hero-slide" alt=" Realstate ">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-check-circle"></i> India's Trusted Realty Partner</span>
+        <h1>Find Your <br> Dream Home</h1>
+        <p>Verified listings, zero brokerage options, and expert guidance for buyers & investors.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="scrollToSearch()"><i class="fas fa-search"></i> Explore Properties</button>
+          <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/919876543210','_blank')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Property Section -->
+    <div class="container" id="searchSection" style="margin-top: -30px;">
+      <div class="search-section">
+        <h3 style="margin-bottom: 20px;">🏢 Find Your Perfect Property</h3>
+        <div class="search-grid">
+          <div class="search-field"><label>City / Locality</label><input type="text" id="cityInput" placeholder="e.g., Mumbai, Bangalore"></div>
+          <div class="search-field"><label>Property Type</label><select id="propType"><option>Apartment</option><option>Villa</option><option>Independent House</option><option>Commercial</option></select></div>
+          <div class="search-field"><label>Budget (₹)</label><select id="budget"><option>Up to ₹50 Lakhs</option><option>₹50L - ₹1Cr</option><option>₹1Cr - ₹2Cr</option><option>₹2Cr+</option></select></div>
+          <button class="search-btn" onclick="searchProperties()"><i class="fas fa-arrow-right"></i> Search Listings</button>
+        </div>
+        <div id="searchResultMsg" style="margin-top: 16px; font-weight: 500;"></div>
+      </div>
+    </div>
+
+    <!-- Featured Properties Section -->
+    <section class="properties-section" id="propertiesSection">
+      <div class="container">
+        <div class="section-title"><h2>✨ Featured Properties</h2><p>Handpicked for you</p></div>
+        <div class="grid-4" id="propertyGrid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="background: white; padding: 60px 0;"><div class="container"><div class="section-title"><h2>Why Dream Home ?</h2></div><div class="why-grid"><div class="why-card"><i class="fas fa-shield-alt" style="font-size: 2rem; color:#1e4a6b;"></i><h3>Legal Verification</h3><p>Title & documents checked</p></div><div class="why-card"><i class="fab fa-whatsapp" style="font-size: 2rem; color:#25D366;"></i><h3>Instant Agent Connect</h3><p>Chat on WhatsApp 24/7</p></div><div class="why-card"><i class="fas fa-chart-line" style="font-size: 2rem;"></i><h3>Market Insights</h3><p>Price trends & appreciation</p></div><div class="why-card"><i class="fas fa-hand-holding-usd" style="font-size: 2rem;"></i><h3>Loan Assistance</h3><p>Home loan upto 90%</p></div></div></div></section>
+
+    <!-- Company Realstate  ( Realstate  Partners) -->
+    <section class="company-flow-section"><div class="company-flow-track"><div class="company-text">🏘️ Godrej Properties</div><div class="company-text">🏢 DLF Limited</div><div class="company-text">🌇 Prestige Realstates</div><div class="company-text">🏡 Sobha Ltd</div><div class="company-text">✨ Mahindra Lifespaces</div><div class="company-text">🏢 Brigade Group</div><div class="company-text">🏘️ Godrej Properties</div><div class="company-text">🏢 DLF Limited</div><div class="company-text">🌇 Prestige Realstates</div><div class="company-text">🏡 Sobha Ltd</div></div></section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" style="padding: 70px 0;"><div class="container"><div class="section-title"><h2>⭐ Happy Homeowners</h2></div><div class="grid-4"><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Dream Home  helped me find a ready-to-move apartment in Pune within my budget. Legal verification was seamless."</p><div><strong>Neha Mehta</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified Buyer</span></div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Got the best deal for a villa in Goa. Expert negotiation saved me 12 lakhs!"</p><div><strong>Rohan Khanna</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified</span></div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Quick support and transparent process. Highly recommend for property investment."</p><div><strong>Anjali Singh</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified</span></div></div></div></div></section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section"><div class="container"><div class="section-title"><h2>❓  Realstate  FAQs</h2></div><div class="faq-item"><div class="faq-question">Is the property documentation verified? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, we verify titles, encumbrance, and approvals from RERA before listing.</div></div><div class="faq-item"><div class="faq-question">Do you charge any brokerage? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">For most properties, we have zero brokerage offers. Some premium listings may have minimal charges disclosed upfront.</div></div><div class="faq-item"><div class="faq-question">Can I get home loan assistance? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely. We partner with banks to get you pre-approved loans up to 90% of property value.</div></div></div></section>
+
+    <!-- Contact + Map Section -->
+    <section class="contact-map-section" id="contactSection"><div class="container"><div class="section-title"><h2>📍 Visit Our Office</h2></div><div class="contact-map-grid"><div class="contact-info-card"><h3>Dream Home  Realty</h3><div class="contact-item"><i class="fas fa-location-dot"></i><span>Salt Lake Sector V, Kolkata, West Bengal</span></div><div class="contact-item"><i class="fas fa-phone"></i><span>+91 9876543210</span></div><div class="contact-item"><i class="fas fa-envelope"></i><span>hello@Dream Home .com</span></div><div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat : 10 AM - 7 PM</span></div><button class="btn btn-whatsapp" onclick="window.open('https://wa.me/919876543210','_blank')"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button></div><div class="map-card"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.811897993434!2d88.4172339759274!3d22.57972417947498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275c14d3d93d1%3A0x44fdf6f8f2a8b3e7!2sSalt%20Lake%20Sector%20V%2C%20Bidhannagar%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe></div></div></div></section>
+
+    <!-- Newsletter -->
+    <section class="newsletter"><div class="container"><h2>📱 Get Exclusive Property Alerts on WhatsApp</h2><div class="newsletter-form"><input type="tel" placeholder="Your WhatsApp Number" id="whatsappNumber"><button class="btn btn-whatsapp" onclick="subscribeWhatsApp()">Subscribe Now</button></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><h3>Dream Home </h3><p> Realstate  simplified</p><p>RERA Compliant | MSME</p></div><div><h4>Support</h4><p>Refund Policy</p><p>Terms & Conditions</p><p>Privacy Policy</p></div><div><h4>Popular Cities</h4><p>Mumbai, Delhi, Bangalore</p><p>Pune, Hyderabad, Kolkata</p></div><div><h4>Follow Us</h4><i class="fab fa-instagram" style="font-size: 24px; margin-right: 12px;"></i><i class="fab fa-facebook" style="font-size: 24px;"></i></div></div><div class="footer-bottom" style="padding-top:40px; text-align:center;">© 2026 Dream Home  — India's smart property portal</div></div></footer>
+
+  <div class="mobile-sticky-cta" id="bottomNav"><button onclick="scrollToSearch()"><i class="fas fa-search"></i> Explore</button><button onclick="window.open('https://wa.me/919876543210','_blank')"><i class="fab fa-whatsapp"></i> WhatsApp</button><button onclick="scrollToContact()"><i class="fas fa-phone"></i> Contact</button></div>
+  <a href="https://wa.me/919876543210" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <div id="toastMsg" class="toast"></div>
+  <div id="liveActivity" class="live-activity">🏡 Dream Home : 200+ verified listings this week</div>
+</div>
+
+<script>
+  // Utility functions
+  function closeOfferBar() { document.getElementById('topOfferBar').style.display = 'none'; }
+  function showToast(msg) { const t = document.getElementById('toastMsg'); t.textContent = `✅ ${msg}`; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+  function toggleMobileMenu() { const menu = document.getElementById('mobileFullMenu'); const ham = document.getElementById('hamburgerIcon'); menu.classList.toggle('open'); ham.classList.toggle('active'); document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : ''; }
+  function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function scrollToSearch() { document.getElementById('searchSection').scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToProperties() { document.getElementById('propertiesSection').scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function scrollToContact() { document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' }); }
+  function subscribeWhatsApp() { let num = document.getElementById('whatsappNumber').value; if(num && num.length>9) showToast(`Subscribed! You'll receive deals on ${num}`); else showToast("Enter valid WhatsApp number"); }
+
+  // Property Database
+  const properties = [
+    { id:1, title:"Luxury 3BHK Apartment", location:"Andheri West, Mumbai", price:"₹1.85 Cr", type:"Apartment", bedrooms:"3 Baths:2", image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500", badge:"Premium Location" },
+    { id:2, title:"Modern Villa with Pool", location:"Whitefield, Bangalore", price:"₹3.2 Cr", type:"Villa", bedrooms:"4 Baths:4", image:"https://images.unsplash.com/photo-1613977257363-707ba9348227?w=500", badge:"Ready to Move" },
+    { id:3, title:"2BHK Affordable Home", location:"Salt Lake, Kolkata", price:"₹68 Lakhs", type:"Apartment", bedrooms:"2 Baths:2", image:"https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=500", badge:"Near Metro" },
+    { id:4, title:"Independent House", location:"Pune, Kothrud", price:"₹1.2 Cr", type:"Independent House", bedrooms:"3 Baths:3", image:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=500", badge:"No Brokerage" }
+  ];
+
+  function renderPropertyCards(filteredProps) {
+    const grid = document.getElementById('propertyGrid');
+    if(!grid) return;
+    if(filteredProps.length === 0){
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px;">No matching properties found. Try different criteria.</div>`;
+      return;
+    }
+    grid.innerHTML = filteredProps.map(prop => `
+      <div class="property-card">
+        <img src="${prop.image}" alt="${prop.title}">
+        <div class="property-info">
+          <span class="property-badge">${prop.badge}</span>
+          <h3>${prop.title}</h3>
+          <p style="color:#475569;"><i class="fas fa-map-marker-alt"></i> ${prop.location}</p>
+          <div class="feature-list"><span><i class="fas fa-bed"></i> ${prop.bedrooms}</span><span><i class="fas fa-bath"></i> Baths</span></div>
+          <div class="price-tag">${prop.price}</div>
+          <button class="btn btn-primary" style="margin-top: 12px; width:100%;" onclick="showToast('Request sent! Agent will contact you.')"><i class="fab fa-whatsapp"></i> Enquire Now</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function searchProperties() {
+    const city = document.getElementById('cityInput').value.toLowerCase();
+    const type = document.getElementById('propType').value;
+    const budgetRaw = document.getElementById('budget').value;
+    let filtered = [...properties];
+    if(city) filtered = filtered.filter(p => p.location.toLowerCase().includes(city));
+    if(type !== "Apartment") filtered = filtered.filter(p => p.type === type);
+    if(budgetRaw === "Up to ₹50 Lakhs") filtered = filtered.filter(p => parseInt(p.price.replace(/[^0-9]/g,'')) < 50);
+    if(budgetRaw === "₹50L - ₹1Cr") filtered = filtered.filter(p => { let val = parseInt(p.price.replace(/[^0-9]/g,'')); return val>=50 && val<=100; });
+    if(budgetRaw === "₹1Cr - ₹2Cr") filtered = filtered.filter(p => { let val = parseInt(p.price.replace(/[^0-9]/g,'')); return val>=100 && val<=200; });
+    if(budgetRaw === "₹2Cr+") filtered = filtered.filter(p => parseInt(p.price.replace(/[^0-9]/g,'')) >= 200);
+    renderPropertyCards(filtered);
+    const msgDiv = document.getElementById('searchResultMsg');
+    msgDiv.innerHTML = `✨ Found ${filtered.length} properties matching your criteria.`;
+    setTimeout(() => { msgDiv.innerHTML = ''; }, 4000);
+    document.getElementById('propertiesSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // FAQ accordion
+  function initFaq() { document.querySelectorAll('.faq-question').forEach(q => { q.addEventListener('click', () => { q.parentElement.classList.toggle('active'); }); }); }
+  
+  // Sticky nav hide on scroll
+  let lastScrollTop = 0;
+  const bottomNav = document.getElementById('bottomNav');
+  window.addEventListener('scroll', () => { let st = window.pageYOffset; if(st > lastScrollTop && st > 100) bottomNav?.classList.add('hide-bottom-nav'); else bottomNav?.classList.remove('hide-bottom-nav'); lastScrollTop = st; });
+  
+  // Live Activity Rotator
+// Live Activity Rotator
+const liveMsgs = [
+  "🏡 New luxury listing in Gurgaon just added!",
+  "📈 Property values up by 8% in Pune this quarter",
+  "🔑 3 deals closed today via WhatsApp support",
+  "✨ Free legal verification on first visit",
+  "🏢 Dream Home : 200+ verified listings this week"
+];
+
+const liveDiv = document.getElementById('liveActivity');
+
+let idx = 0;
+
+function rotateLiveActivity() {
+
+  if(!liveDiv) return;
+
+  // Update text
+  liveDiv.innerHTML = liveMsgs[idx];
+
+  // Show from left side
+  liveDiv.style.opacity = "1";
+  liveDiv.style.transform = "translateX(0)";
+
+  // Hide after 5 seconds
+  setTimeout(() => {
+    liveDiv.style.opacity = "0";
+    liveDiv.style.transform = "translateX(-120%)";
+  }, 5000);
+
+  idx = (idx + 1) % liveMsgs.length;
+}
+
+// First appearance after 5 sec
+setTimeout(() => {
+
+  rotateLiveActivity();
+
+  // Repeat every 10 sec
+  setInterval(rotateLiveActivity, 10000);
+
+}, 5000);
+
+renderPropertyCards(properties);
+initFaq();
+</script>
+</body>
+</html>
